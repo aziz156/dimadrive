@@ -1,11 +1,6 @@
-# Enable stateless CSRF protection for forms and logins/logouts
+# Protection CSRF classique : chaque jeton est aléatoire et stocké dans la session.
+# On a retiré stateless_token_ids (mode « sans état » de Symfony 7.2+, qui repose sur du
+# JavaScript et les en-têtes Origin/Referer) : le mode classique est plus simple à
+# expliquer et à démontrer. Chaque formulaire Symfony utilise son propre identifiant de jeton.
 framework:
-    form:
-        csrf_protection:
-            token_id: submit
-
-    csrf_protection:
-        stateless_token_ids:
-            - submit
-            - authenticate
-            - logout
+    csrf_protection: true

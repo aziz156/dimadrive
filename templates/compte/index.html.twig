@@ -28,5 +28,8 @@
         <dd>{{ user.createdAt ? user.createdAt|date('d/m/Y') : '—' }}</dd>
     </dl>
 
+    {# logout_path() génère /deconnexion?_csrf_token=... : sans ce jeton, la déconnexion est refusée. #}
+    <p><a href="{{ logout_path() }}">Se déconnecter</a></p>
+
     {# « Mes réservations » sera ajouté en phase 4. #}
 {% endblock %}
