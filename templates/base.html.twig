@@ -13,12 +13,30 @@
         {% endblock %}
     </head>
     <body>
-        <header>
-            <a href="{{ path('app_home') }}">{{ app_name }}</a>
-            {# La navigation complète (connexion, inscription, mon compte) sera ajoutée à l'étape 8. #}
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Navigation principale">
+                <a class="brand" href="{{ path('app_home') }}">{{ app_name }}</a>
+
+                <div class="nav-links">
+                    {% if is_granted('IS_AUTHENTICATED') %}
+                        {# Utilisateur connecté #}
+                        <a href="{{ path('app_compte') }}">Mon compte</a>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('admin_dashboard') }}">Administration</a>
+                        {% endif %}
+                        <span class="nav-user">Bonjour {{ app.user.prenom }}</span>
+                        {# logout_path() ajoute le jeton CSRF de déconnexion #}
+                        <a href="{{ logout_path() }}">Se déconnecter</a>
+                    {% else %}
+                        {# Visiteur anonyme #}
+                        <a href="{{ path('app_login') }}">Connexion</a>
+                        <a href="{{ path('app_register') }}">Inscription</a>
+                    {% endif %}
+                </div>
+            </nav>
         </header>
 
-        <main>
+        <main class="site-main">
             {# Messages flash : une seule lecture, puis Symfony les supprime de la session. #}
             {% for type, messages in app.flashes %}
                 {% for message in messages %}
@@ -29,7 +47,7 @@
             {% block body %}{% endblock %}
         </main>
 
-        <footer>
+        <footer class="site-footer">
             <p>&copy; {{ 'now'|date('Y') }} {{ app_name }} – Location de voitures</p>
         </footer>
     </body>

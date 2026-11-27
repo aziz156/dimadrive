@@ -1,3 +1,149 @@
+/*
+ * Styles PROVISOIRES (phase 1) : juste assez pour que les pages soient lisibles.
+ * Le design « showroom » DimaDrive remplacera ce fichier en phase 3.
+ */
+
+:root {
+    --fond: #060A14;
+    --surface: #0F1626;
+    --bleu: #2E6BFF;
+    --turquoise: #22D3C5;
+    --orange: #FF8A3D;
+    --texte: #EEF2FA;
+    --texte-secondaire: #A9B4C8;
+    --erreur: #FF6B6B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--turquoise);
+}
+
+.site-header {
+    border-bottom: 1px solid #1E2A44;
+    background: var(--surface);
+}
+
+.site-nav {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-decoration: none;
+    color: var(--texte);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-user {
+    color: var(--texte-secondaire);
+}
+
+.site-main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.site-footer {
+    text-align: center;
+    color: var(--texte-secondaire);
+    padding: 2rem 1rem;
+}
+
+/* Formulaires */
+form {
+    max-width: 480px;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+    color: var(--texte-secondaire);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"] {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #2A3A5C;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--texte);
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: 2px solid var(--bleu);
+    outline-offset: 1px;
+}
+
+input[type="checkbox"] + label,
+label + input[type="checkbox"] {
+    display: inline;
+}
+
+button {
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--orange);
+    color: #1A0E05;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Erreurs de validation générées par Symfony (form_errors) */
+form ul {
+    margin: 0.25rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--erreur);
+}
+
+/* Messages flash */
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.flash-success {
+    background: rgba(34, 211, 197, 0.15);
+    border: 1px solid var(--turquoise);
+}
+
+.flash-error {
+    background: rgba(255, 107, 107, 0.15);
+    border: 1px solid var(--erreur);
 }
