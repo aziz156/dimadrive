@@ -2,8 +2,12 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
-    # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    # Cookie de session sécurisé.
+    # La session n'est démarrée que si on la lit ou l'écrit (connexion, jeton CSRF, flash…).
+    session:
+        cookie_httponly: true   # JavaScript ne peut pas lire le cookie (limite le vol de session par XSS)
+        cookie_secure: auto     # cookie envoyé uniquement en HTTPS quand le site est en HTTPS
+        cookie_samesite: lax    # le cookie n'est pas envoyé par les requêtes POST venant d'un autre site (anti-CSRF)
 
     #esi: true
     #fragments: true

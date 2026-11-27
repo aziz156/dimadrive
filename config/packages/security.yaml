@@ -10,6 +10,12 @@ security:
                 class: App\Entity\User
                 property: email
 
+    # Hiérarchie des rôles : un client et un admin ont aussi ROLE_USER.
+    # (ROLE_ADMIN n'hérite PAS de ROLE_CLIENT : l'admin ne réserve pas de voiture.)
+    role_hierarchy:
+        ROLE_CLIENT: ROLE_USER
+        ROLE_ADMIN: ROLE_USER
+
     firewalls:
         # Outils de développement (profiler, barre de debug, assets) : pas de sécurité
         dev:
@@ -27,15 +33,23 @@ security:
                 enable_csrf: true             # refuse la connexion sans jeton CSRF valide
                 default_target_path: app_home # destination après connexion (si aucune page demandée avant)
 
+            # Anti force brute : 5 échecs maximum par (email + adresse IP) toutes les 15 minutes.
+            # Nécessite le paquet symfony/rate-limiter.
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+
             # Déconnexion
             logout:
                 path: app_logout              # /deconnexion
                 target: app_home              # retour à l'accueil après déconnexion
                 enable_csrf: true             # refuse la déconnexion sans jeton CSRF (logout_path() l'ajoute)
 
-    # Règles d'accès par URL : complétées à l'étape 9 (hiérarchie des rôles, /admin, throttling)
+    # Règles d'accès par URL, vérifiées dans l'ordre : la PREMIÈRE règle qui correspond s'applique.
+    # Elles s'ajoutent aux #[IsGranted] des contrôleurs (défense en profondeur).
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/mon-compte, roles: ROLE_USER }
 
 when@test:
     security:

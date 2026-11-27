@@ -6,9 +6,12 @@ use App\Entity\User;
 use App\Form\RegistrationFormType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class RegistrationController extends AbstractController
@@ -18,6 +21,9 @@ final class RegistrationController extends AbstractController
         Request $request,
         UserPasswordHasherInterface $passwordHasher,
         EntityManagerInterface $entityManager,
+        // Limiteur défini dans config/packages/rate_limiter.yaml (5 envois / 15 min / IP)
+        #[Autowire(service: 'limiter.inscription')]
+        RateLimiterFactory $inscriptionLimiter,
     ): Response {
         // Un utilisateur déjà connecté n'a pas à créer un second compte.
         if ($this->getUser()) {
@@ -29,6 +35,16 @@ final class RegistrationController extends AbstractController
 
         // Remplit $user avec les données envoyées (POST) et vérifie le jeton CSRF.
         $form->handleRequest($request);
+
+        // Chaque envoi du formulaire consomme 1 « jeton » du limiteur pour cette adresse IP.
+        if ($form->isSubmitted()) {
+            $limite = $inscriptionLimiter->create($request->getClientIp())->consume(1);
+
+            if (!$limite->isAccepted()) {
+                // Erreur globale : le formulaire devient invalide et le compte n'est pas créé.
+                $form->addError(new FormError('Trop de tentatives d\'inscription. Réessayez dans quelques minutes.'));
+            }
+        }
 
         // isValid() lance toutes les contraintes : celles de User (20 ans, permis 2 ans,
         // email unique…) et celles du formulaire (mot de passe, conditions).

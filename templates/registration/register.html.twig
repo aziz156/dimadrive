@@ -8,6 +8,9 @@
 
     {# form_start ouvre la balise <form method="post"> ; form_row affiche label + champ + erreurs #}
     {{ form_start(registrationForm) }}
+        {# Erreurs globales du formulaire (ex. trop de tentatives, jeton CSRF invalide) #}
+        {{ form_errors(registrationForm) }}
+
         {{ form_row(registrationForm.prenom) }}
         {{ form_row(registrationForm.nom) }}
         {{ form_row(registrationForm.email) }}

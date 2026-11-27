@@ -1,0 +1,9 @@
+framework:
+    rate_limiter:
+        # Limite les envois du formulaire d'inscription : 5 par adresse IP toutes les 15 minutes.
+        # Empêche un robot de créer des centaines de comptes.
+        # Le service créé s'appelle « limiter.inscription ».
+        inscription:
+            policy: 'sliding_window'   # fenêtre glissante : on compte les envois des 15 dernières minutes
+            limit: 5
+            interval: '15 minutes'
