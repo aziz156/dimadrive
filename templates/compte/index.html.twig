@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte – {{ app_name }}{% endblock %}
+
+{% block body %}
+    {# app.user = l'utilisateur connecté. Twig échappe automatiquement chaque valeur (protection XSS). #}
+    {% set user = app.user %}
+
+    <h1>Mon compte</h1>
+
+    <dl>
+        <dt>Nom</dt>
+        <dd>{{ user.prenom }} {{ user.nom }}</dd>
+
+        <dt>Email</dt>
+        <dd>{{ user.email }}</dd>
+
+        <dt>Téléphone</dt>
+        <dd>{{ user.telephone }}</dd>
+
+        <dt>Date de naissance</dt>
+        <dd>{{ user.dateNaissance ? user.dateNaissance|date('d/m/Y') : '—' }}</dd>
+
+        <dt>Permis obtenu le</dt>
+        <dd>{{ user.datePermis ? user.datePermis|date('d/m/Y') : '—' }}</dd>
+
+        <dt>Client depuis le</dt>
+        <dd>{{ user.createdAt ? user.createdAt|date('d/m/Y') : '—' }}</dd>
+    </dl>
+
+    {# « Mes réservations » sera ajouté en phase 4. #}
+{% endblock %}

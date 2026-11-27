@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration – {{ app_name }}{% endblock %}
+
+{% block body %}
+    <h1>Tableau de bord</h1>
+
+    <p>Connecté en tant que : {{ app.user.userIdentifier }}</p>
+
+    <section>
+        <h2>Utilisateurs inscrits</h2>
+        <p>{{ nbUtilisateurs }}</p>
+    </section>
+
+    {# Layout admin Bootstrap 5 + CRUD en phase 2, statistiques complètes en phase 5. #}
+{% endblock %}
